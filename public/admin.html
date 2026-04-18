@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login — LUXEBYSUPERIOR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8c96b;
+      --black: #050400;
+      --card: #0d0b00;
+      --border: rgba(201,168,76,0.2);
+      --text: #f5f0e8;
+      --muted: rgba(245,240,232,0.45);
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      padding: 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 3rem 2.5rem;
+      width: 100%;
+      max-width: 420px;
+      animation: fadeUp 0.5s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .logo h1 {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--gold);
+      font-size: 1.6rem;
+      letter-spacing: 0.2em;
+      font-weight: 400;
+    }
+
+    .logo p {
+      color: var(--muted);
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-top: 0.4rem;
+    }
+
+    .field {
+      margin-bottom: 1.2rem;
+    }
+
+    .field label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      margin-bottom: 0.5rem;
+    }
+
+    .field input {
+      width: 100%;
+      background: #0a0900;
+      border: 1px solid rgba(201,168,76,0.2);
+      color: var(--text);
+      padding: 0.75rem 1rem;
+      font-size: 0.875rem;
+      font-family: 'Montserrat', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field input:focus {
+      border-color: rgba(201,168,76,0.6);
+    }
+
+    .btn {
+      width: 100%;
+      background: var(--gold);
+      color: #000;
+      border: none;
+      padding: 0.9rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 0.5rem;
+    }
+
+    .btn:hover { background: var(--gold-light); }
+
+    .error {
+      color: #f87171;
+      font-size: 0.75rem;
+      text-align: center;
+      margin-top: 1rem;
+      display: none;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.65rem;
+      text-align: center;
+      margin-top: 2rem;
+      opacity: 0.5;
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      margin-top: 1.5rem;
+      color: var(--muted);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .back:hover { color: var(--gold); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">
+      <h1>LUXEBYSUPERIOR</h1>
+      <p>Admin Portal</p>
+    </div>
+
+    <form id="loginForm">
+      <div class="field">
+        <label>Username</label>
+        <input type="text" id="username" placeholder="admin" autocomplete="username" required />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" required />
+      </div>
+      <button type="submit" class="btn">Login</button>
+      <p class="error" id="error">Incorrect username or password.</p>
+    </form>
+
+    <p class="hint">admin / 1234</p>
+    <a href="/" class="back">← Back to website</a>
+  </div>
+
+  <script>
+    if (localStorage.getItem('luxe_admin_session') === 'true') {
+      window.location.href = '/dashboard.html';
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value;
+      if (u === 'admin' && p === '1234') {
+        localStorage.setItem('luxe_admin_session', 'true');
+        window.location.href = '/dashboard.html';
+      } else {
+        document.getElementById('error').style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>
