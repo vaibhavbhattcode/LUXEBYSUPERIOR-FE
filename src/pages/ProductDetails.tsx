@@ -117,6 +117,11 @@ export default function ProductDetails() {
     return undefined;
   }, [match, params, diamonds, jewelry]);
 
+  useEffect(() => {
+    if (!match) return;
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, [match, params?.kind, params?.id]);
+
   if (!match) return null;
 
   if (!product) {
