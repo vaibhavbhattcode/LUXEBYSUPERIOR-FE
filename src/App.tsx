@@ -35,6 +35,10 @@ function AppShell() {
   const [location] = useLocation();
   const isAdmin = location.startsWith("/admin");
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, [location]);
+
   if (isAdmin) {
     return (
       <Suspense fallback={<RouteLoader />}>
